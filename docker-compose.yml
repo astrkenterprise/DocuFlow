@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: docuflow_postgres
+    environment:
+      POSTGRES_DB: docuflow
+      POSTGRES_USER: docuflow
+      POSTGRES_PASSWORD: docuflow123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docuflow"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: docuflow_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  docuflow-app:
+    build: .
+    container_name: docuflow_app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DATABASE_URL=jdbc:postgresql://postgres:5432/docuflow
+      - DATABASE_USERNAME=docuflow
+      - DATABASE_PASSWORD=docuflow123
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./repositories:/app/repositories
+      - ~/.ssh:/root/.ssh:ro
+
+volumes:
+  postgres_data:
+  redis_data:

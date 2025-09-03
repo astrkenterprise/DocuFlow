@@ -1,0 +1,82 @@
+{
+  "groups": [
+    {
+      "name": "docuflow.compliance",
+      "type": "com.docuflow.config.ComplianceConfig",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    }
+  ],
+  "properties": [
+    {
+      "name": "docuflow.compliance.ai-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.audit-log-path",
+      "type": "java.lang.String",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.audit-mode",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.compliance-mode-message",
+      "type": "java.lang.String",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.data-retention-days",
+      "type": "java.lang.Integer",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.data-retention-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.encryption-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.local-analysis-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.mandatory-offline-mode-orgs",
+      "type": "java.lang.String",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.max-file-size-bytes",
+      "type": "java.lang.Long",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.max-files-per-repo",
+      "type": "java.lang.Integer",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.offline-diagrams-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.offline-mode",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    },
+    {
+      "name": "docuflow.compliance.template-documentation-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.docuflow.config.ComplianceConfig"
+    }
+  ],
+  "hints": []
+}

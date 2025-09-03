@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.docuflow.connector.ConnectorTestSuite" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-09-03T21:05:58" hostname="MacBook-Pro.local" time="9.119">
+  <properties/>
+  <testcase name="testConnectorDisplayNames()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.656"/>
+  <testcase name="testDiagramCreation()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.033"/>
+  <testcase name="testRequiredConfigParameters()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.034"/>
+  <testcase name="testDocumentationCreation()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.02"/>
+  <testcase name="testConnectionWithInvalidConfig()" classname="com.docuflow.connector.ConnectorTestSuite" time="8.31"/>
+  <testcase name="testConnectorTypes()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.013"/>
+  <testcase name="testContentTypeSupport()" classname="com.docuflow.connector.ConnectorTestSuite" time="0.008"/>
+  <system-out><![CDATA[2025-09-03T16:05:59.431-05:00 ERROR 10615 --- [docuflow] [    Test worker] c.d.connector.impl.ConfluenceConnector   : Failed to test Confluence connection: URI is not absolute
+2025-09-03T16:06:07.448-05:00 ERROR 10615 --- [docuflow] [    Test worker] c.d.connector.impl.NotionConnector       : Failed to test Notion connection: 401 Unauthorized: "{"object":"error","status":401,"code":"unauthorized","message":"API token is invalid.","request_id":"7cdda923-7121-45e3-a758-680d08134653"}"
+2025-09-03T16:06:07.657-05:00 ERROR 10615 --- [docuflow] [    Test worker] c.d.connector.impl.SharePointConnector   : Error getting SharePoint access token: 400 Bad Request: "{"error":"invalid_request","error_description":"AADSTS900023: Specified tenant identifier 'null' is neither a valid DNS name, nor a valid external domain. Trace ID: a133db64-d211-440c-a5db-6a196e336b01 Correlation ID: 1069b6e1-817b-46d8-ac20-1de8d7d1d5b1 Timestamp: 2025-09-03 21:06:07Z","error_codes":[900023],"timestamp":"2025-09-03 21:06:07Z","trace_id":"a133db64-d211-440c-a5db-6a196e336b01","correlation_id":"1069b6e1-817b-46d8-ac20-1de8d7d1d5b1","error_uri":"https://login.microsoftonline.com/error?code=900023"}"
+2025-09-03T16:06:07.658-05:00 ERROR 10615 --- [docuflow] [    Test worker] c.d.connector.impl.SharePointConnector   : Failed to test SharePoint connection: Failed to authenticate with SharePoint
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

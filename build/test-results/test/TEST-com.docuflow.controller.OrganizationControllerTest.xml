@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.docuflow.controller.OrganizationControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2025-09-03T21:06:10" hostname="MacBook-Pro.local" time="0.75">
+  <properties/>
+  <testcase name="testGetAllOrganizations()" classname="com.docuflow.controller.OrganizationControllerTest" time="0.307"/>
+  <testcase name="testGetOrganizationNotFound()" classname="com.docuflow.controller.OrganizationControllerTest" time="0.111"/>
+  <testcase name="testGetOrganizationById()" classname="com.docuflow.controller.OrganizationControllerTest" time="0.1"/>
+  <testcase name="testCreateOrganization()" classname="com.docuflow.controller.OrganizationControllerTest" time="0.217"/>
+  <system-out><![CDATA[2025-09-03T16:06:07.755-05:00  INFO 10615 --- [docuflow] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.docuflow.controller.OrganizationControllerTest]: OrganizationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-03T16:06:07.890-05:00  INFO 10615 --- [docuflow] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.docuflow.DocuFlowApplication for test class com.docuflow.controller.OrganizationControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2025-09-03T16:06:08.203-05:00  INFO 10615 --- [docuflow] [    Test worker] c.d.c.OrganizationControllerTest         : Starting OrganizationControllerTest using Java 21.0.1 with PID 10615 (started by sai in /Users/sai/Documents/DocuFlow)
+2025-09-03T16:06:08.206-05:00 DEBUG 10615 --- [docuflow] [    Test worker] c.d.c.OrganizationControllerTest         : Running with Spring Boot v3.2.5, Spring v6.1.6
+2025-09-03T16:06:08.210-05:00  INFO 10615 --- [docuflow] [    Test worker] c.d.c.OrganizationControllerTest         : The following 1 profile is active: "test"
+2025-09-03T16:06:09.712-05:00  INFO 10615 --- [docuflow] [    Test worker] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2025-09-03T16:06:10.018-05:00  INFO 10615 --- [docuflow] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-09-03T16:06:10.020-05:00  INFO 10615 --- [docuflow] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-09-03T16:06:10.022-05:00  INFO 10615 --- [docuflow] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2025-09-03T16:06:10.114-05:00  INFO 10615 --- [docuflow] [    Test worker] c.d.c.OrganizationControllerTest         : Started OrganizationControllerTest in 2.204 seconds (process running for 27.198)
+2025-09-03T16:06:10.872-05:00  INFO 10615 --- [docuflow] [    Test worker] c.d.controller.OrganizationController    : Created organization: New Org
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

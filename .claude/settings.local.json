@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(gradle build)",
+      "Bash(java:*)",
+      "Bash(export:*)",
+      "Bash(gradle:*)",
+      "Bash(curl:*)",
+      "Bash(./gradlew:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

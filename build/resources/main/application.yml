@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: docuflow
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/docuflow
+    username: docuflow
+    password: docuflow123
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+docuflow:
+  openai:
+    api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+    model: gpt-4-turbo
+    max-tokens: 4096
+    
+  git:
+    repositories-path: ${REPOSITORIES_PATH:./repositories}
+    ssh-key-path: ${SSH_KEY_PATH:~/.ssh/id_rsa}
+    
+  documentation:
+    batch-size: 10
+    max-file-size: 10MB
+    supported-languages: java,python,javascript,typescript,go,rust,cpp,c,php,ruby,swift,kotlin
+    
+  diagrams:
+    mermaid:
+      theme: default
+      background: white
+      
+  chat:
+    max-history: 50
+    context-window: 8000
+    similarity-threshold: 0.7
+    
+  compliance:
+    offline-mode: false
+    ai-enabled: true
+    max-file-size-bytes: 1048576  # 1MB
+    max-files-per-repo: 1000
+    offline-diagrams-enabled: true
+    template-documentation-enabled: true
+    local-analysis-enabled: true
+    audit-mode: false
+    audit-log-path: /var/log/docuflow/audit.log
+    data-retention-enabled: false
+    data-retention-days: 90
+    encryption-enabled: false
+    compliance-mode-message: "Running in compliance mode - code is processed locally without external AI services"
+    mandatory-offline-mode-orgs: ""
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.docuflow: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+      
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}

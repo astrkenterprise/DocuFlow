@@ -1,0 +1,72 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+      
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+        
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      
+docuflow:
+  openai:
+    api-key: test-key
+    model: gpt-4-turbo
+    max-tokens: 4096
+    
+  git:
+    repositories-path: ./test-repositories
+    ssh-key-path: ~/.ssh/id_rsa
+    
+  documentation:
+    batch-size: 5
+    max-file-size: 1MB
+    supported-languages: java,python,javascript
+    
+  diagrams:
+    mermaid:
+      theme: default
+      background: white
+      
+  chat:
+    max-history: 10
+    context-window: 1000
+    similarity-threshold: 0.7
+    
+  compliance:
+    offline-mode: false
+    ai-enabled: true
+    max-file-size-bytes: 102400  # 100KB for tests
+    max-files-per-repo: 50
+    offline-diagrams-enabled: true
+    template-documentation-enabled: true
+    local-analysis-enabled: true
+    audit-mode: false
+    audit-log-path: /tmp/docuflow-test-audit.log
+    data-retention-enabled: false
+    data-retention-days: 30
+    encryption-enabled: false
+    compliance-mode-message: "Test compliance mode"
+    mandatory-offline-mode-orgs: ""
+
+logging:
+  level:
+    com.docuflow: DEBUG
+    org.hibernate.SQL: WARN
+    org.springframework.security: WARN

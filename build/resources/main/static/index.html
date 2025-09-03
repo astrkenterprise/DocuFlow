@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuFlow - AI-Powered Documentation Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .api-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .api-endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+            font-family: 'Monaco', 'Consolas', monospace;
+        }
+        
+        .method {
+            background: #28a745;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        
+        .method.post { background: #007bff; }
+        .method.put { background: #ffc107; color: #333; }
+        .method.delete { background: #dc3545; }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 3rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        .status-online { background-color: #28a745; }
+        .status-offline { background-color: #dc3545; }
+        .status-compliance { background-color: #ffc107; }
+        
+        .compliance-banner {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .compliance-banner.show {
+            display: block;
+        }
+        
+        .mode-indicator {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-left: 1rem;
+        }
+        
+        .mode-offline {
+            background: #e67e22;
+        }
+        
+        .mode-compliance {
+            background: #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="compliance-banner" class="compliance-banner">
+            <strong>⚠️ Compliance Mode Active</strong><br>
+            <span id="compliance-message">Code is processed locally without external AI services</span>
+        </div>
+        
+        <header class="header">
+            <h1>🤖 DocuFlow</h1>
+            <p>AI-Powered Documentation Tool for Your Codebase</p>
+            <span id="mode-indicator" class="mode-indicator">🤖 AI Mode</span>
+        </header>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>📊 System Status</h2>
+                <p><span class="status-indicator status-online"></span><strong>API Server:</strong> Running</p>
+                <p><span class="status-indicator status-online"></span><strong>Database:</strong> Connected</p>
+                <p><span class="status-indicator" id="ai-status"></span><strong>AI Service:</strong> <span id="ai-text">Checking...</span></p>
+                <p><span class="status-indicator" id="compliance-status"></span><strong>Compliance Mode:</strong> <span id="compliance-text">Checking...</span></p>
+                <p><span class="status-indicator status-online"></span><strong>Git Service:</strong> Active</p>
+            </div>
+            
+            <div class="card">
+                <h2>🚀 Quick Start</h2>
+                <ol>
+                    <li>Set your OpenAI API key in environment variables</li>
+                    <li>Configure SSH keys for Git access</li>
+                    <li>Add your first repository via API</li>
+                    <li>Start chatting with your AI assistant</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h2>📈 Statistics</h2>
+                <p><strong>Organizations:</strong> <span id="org-count">Loading...</span></p>
+                <p><strong>Repositories:</strong> <span id="repo-count">Loading...</span></p>
+                <p><strong>Documentation:</strong> <span id="doc-count">Loading...</span></p>
+                <p><strong>Diagrams:</strong> <span id="diagram-count">Loading...</span></p>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature card">
+                <div class="feature-icon">🔍</div>
+                <h3>Repository Scanning</h3>
+                <p>Automatically scan Git repositories with SSH support across all branches and multiple programming languages.</p>
+            </div>
+            
+            <div class="feature card">
+                <div class="feature-icon">📚</div>
+                <h3>Smart Documentation</h3>
+                <p>Generate comprehensive documentation using AI (GPT-4) or compliance-friendly templates with local analysis.</p>
+            </div>
+            
+            <div class="feature card">
+                <div class="feature-icon">📊</div>
+                <h3>Interactive Diagrams</h3>
+                <p>Create architecture, class, and ER diagrams using AI or template-based generation with Mermaid.js visualization.</p>
+            </div>
+            
+            <div class="feature card">
+                <div class="feature-icon">💬</div>
+                <h3>AI Chatbot</h3>
+                <p>RAG-powered chatbot that answers questions about your codebase with context-aware responses.</p>
+            </div>
+            
+            <div class="feature card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-time Updates</h3>
+                <p>Webhook integration for automatic updates when code changes are pushed to repositories.</p>
+            </div>
+            
+            <div class="feature card">
+                <div class="feature-icon">🔒</div>
+                <h3>Compliance Ready</h3>
+                <p>Enterprise-grade security with offline mode for compliance requirements and organization-scoped access control.</p>
+            </div>
+        </div>
+        
+        <div class="api-section">
+            <h2>🔗 API Endpoints</h2>
+            <p>DocuFlow provides a comprehensive REST API for all operations:</p>
+            
+            <div class="api-endpoint">
+                <span class="method">GET</span> <strong>/api/organizations</strong> - List all organizations
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method post">POST</span> <strong>/api/repositories</strong> - Add a new repository
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method post">POST</span> <strong>/api/repositories/{id}/scan</strong> - Trigger repository scan
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method">GET</span> <strong>/api/documentation/search?query={query}</strong> - Search documentation
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method post">POST</span> <strong>/api/diagrams/architecture/{repositoryId}</strong> - Generate architecture diagram
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method post">POST</span> <strong>/api/chat/message</strong> - Send message to AI chatbot
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method post">POST</span> <strong>/api/webhooks/github/{repositoryId}</strong> - GitHub webhook endpoint
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method">GET</span> <strong>/api/compliance/status/{organizationId}</strong> - Get compliance status
+            </div>
+            
+            <div class="api-endpoint">
+                <span class="method">GET</span> <strong>/api/compliance/offline-mode-required/{organizationId}</strong> - Check offline mode requirement
+            </div>
+            
+            <p style="margin-top: 1rem;">
+                <strong>Authentication:</strong> Basic HTTP authentication (admin:admin123)<br>
+                <strong>Base URL:</strong> <code>http://localhost:8080/api</code>
+            </p>
+        </div>
+        
+        <footer class="footer">
+            <p>&copy; 2024 DocuFlow - AI-Powered Documentation Tool | Built with Spring Boot & OpenAI</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Check AI service status
+        async function checkAIStatus() {
+            try {
+                const response = await fetch('/api/organizations', {
+                    headers: {
+                        'Authorization': 'Basic ' + btoa('admin:admin123')
+                    }
+                });
+                
+                if (response.ok) {
+                    document.getElementById('ai-status').className = 'status-indicator status-online';
+                    document.getElementById('ai-text').textContent = 'Connected';
+                } else {
+                    document.getElementById('ai-status').className = 'status-indicator status-offline';
+                    document.getElementById('ai-text').textContent = 'Authentication Required';
+                }
+            } catch (error) {
+                document.getElementById('ai-status').className = 'status-indicator status-offline';
+                document.getElementById('ai-text').textContent = 'Not Available';
+            }
+        }
+        
+        // Check compliance status
+        async function checkComplianceStatus() {
+            try {
+                // Try to get compliance status for the first organization
+                const orgsResponse = await fetch('/api/organizations', {
+                    headers: {
+                        'Authorization': 'Basic ' + btoa('admin:admin123')
+                    }
+                });
+                
+                if (orgsResponse.ok) {
+                    const orgs = await orgsResponse.json();
+                    if (orgs.length > 0) {
+                        const complianceResponse = await fetch(`/api/compliance/status/${orgs[0].id}`, {
+                            headers: {
+                                'Authorization': 'Basic ' + btoa('admin:admin123')
+                            }
+                        });
+                        
+                        if (complianceResponse.ok) {
+                            const status = await complianceResponse.json();
+                            
+                            if (status.offlineModeEnabled) {
+                                // Show compliance mode
+                                document.getElementById('compliance-banner').classList.add('show');
+                                document.getElementById('compliance-message').textContent = status.complianceMessage || 'Running in compliance mode - code is processed locally';
+                                document.getElementById('compliance-status').className = 'status-indicator status-compliance';
+                                document.getElementById('compliance-text').textContent = 'Offline Mode Active';
+                                document.getElementById('mode-indicator').textContent = '🔒 Compliance Mode';
+                                document.getElementById('mode-indicator').className = 'mode-indicator mode-compliance';
+                            } else if (!status.aiProcessingAllowed) {
+                                // AI disabled but not full offline mode
+                                document.getElementById('compliance-status').className = 'status-indicator status-compliance';
+                                document.getElementById('compliance-text').textContent = 'AI Disabled';
+                                document.getElementById('mode-indicator').textContent = '📝 Template Mode';
+                                document.getElementById('mode-indicator').className = 'mode-indicator mode-offline';
+                            } else {
+                                // Normal AI mode
+                                document.getElementById('compliance-status').className = 'status-indicator status-online';
+                                document.getElementById('compliance-text').textContent = 'Standard Mode';
+                                document.getElementById('mode-indicator').textContent = '🤖 AI Mode';
+                                document.getElementById('mode-indicator').className = 'mode-indicator';
+                            }
+                            return;
+                        }
+                    }
+                }
+                
+                // Fallback - couldn't determine status
+                document.getElementById('compliance-status').className = 'status-indicator status-offline';
+                document.getElementById('compliance-text').textContent = 'Unknown';
+                
+            } catch (error) {
+                document.getElementById('compliance-status').className = 'status-indicator status-offline';
+                document.getElementById('compliance-text').textContent = 'Not Available';
+            }
+        }
+        
+        // Load statistics
+        async function loadStats() {
+            try {
+                const [orgResponse, docResponse, diagramResponse] = await Promise.all([
+                    fetch('/api/organizations', { headers: { 'Authorization': 'Basic ' + btoa('admin:admin123') } }),
+                    fetch('/api/documentation/stats', { headers: { 'Authorization': 'Basic ' + btoa('admin:admin123') } }),
+                    fetch('/api/diagrams/stats', { headers: { 'Authorization': 'Basic ' + btoa('admin:admin123') } })
+                ]);
+                
+                if (orgResponse.ok) {
+                    const orgs = await orgResponse.json();
+                    document.getElementById('org-count').textContent = orgs.length;
+                }
+                
+                if (docResponse.ok) {
+                    const docStats = await docResponse.json();
+                    document.getElementById('doc-count').textContent = docStats.total || 0;
+                }
+                
+                if (diagramResponse.ok) {
+                    const diagramStats = await diagramResponse.json();
+                    document.getElementById('diagram-count').textContent = diagramStats.total || 0;
+                }
+                
+                // Repository count would need to be fetched separately
+                document.getElementById('repo-count').textContent = '0';
+                
+            } catch (error) {
+                console.log('Could not load statistics (authentication may be required)');
+                document.getElementById('org-count').textContent = 'N/A';
+                document.getElementById('repo-count').textContent = 'N/A';
+                document.getElementById('doc-count').textContent = 'N/A';
+                document.getElementById('diagram-count').textContent = 'N/A';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAIStatus();
+            checkComplianceStatus();
+            loadStats();
+        });
+    </script>
+</body>
+</html>
